@@ -1,4 +1,32 @@
-# Docker commands
+# Pre-requisites
+
+* Install docker
+* Install docker-compose
+
+# build images
+
+Build images for broker, mysql, and solr. Virtuoso currently uses a default image.
+
+```
+https://github.com/freme-project/freme-docker
+cd freme-docker/freme-mysql
+sudo docker build -t fremeprojecteu/freme-mysql .
+cd ../freme-solr
+sudo docker build -t fremeprojecteu/freme-solr .
+```
+
+# run docker-compose
+
+This assumes you have already cloned the freme-docker repository and build the images. From the freme-docker repository folder, execute
+
+```
+cd compose
+sudo docker-compose up
+```
+
+# Start containers one by one
+
+Usually you do not need this. Docker compose will start all of them.
 
 ### start MySQL
 

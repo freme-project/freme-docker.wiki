@@ -3,6 +3,17 @@
 * Install docker
 * Install docker-compose
 
+# description of files and folders
+
+| Folder  | Description |
+| ------------- | ------------- |
+| freme-package | Contains the freme-package that will be started inside of the freme-broker docker container. |
+| freme-broker | Dockerfile and resources for the freme-broker docker image. To build the docker image you need to run `mvn package` on the freme-package first and copy the package (freme-package/target/freme-package) into the freme-broker folder |
+|freme-mysql | Dockerfile and resources to create the mysql docker container |
+| freme-ner-old | Old files, will be deleted |
+| freme-solr | Dockerfiles and resources to create the docker image for the solr server |
+| compose | Configuration to start all packages together |
+
 # build images
 
 Build images for broker, mysql, and solr. Virtuoso currently uses a default image.

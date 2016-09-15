@@ -8,11 +8,20 @@
 Build images for broker, mysql, and solr. Virtuoso currently uses a default image.
 
 ```
+# build mysql and solr
 https://github.com/freme-project/freme-docker
 cd freme-docker/freme-mysql
 sudo docker build -t fremeproject/freme-mysql .
 cd ../freme-solr
 sudo docker build -t fremeproject/freme-solr .
+
+# build broker
+cd ../freme-package
+mvn package
+rm -r ../freme-broker/freme-package
+cp -r target/freme-package ../freme-broker/freme-package
+cd ../freme-broker
+sudo docker build -t fremeproject/freme-broker .
 ```
 
 # push images to dockerhub

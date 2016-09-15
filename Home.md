@@ -26,12 +26,18 @@ sudo docker build -t fremeproject/freme-mysql .
 cd ../freme-solr
 sudo docker build -t fremeproject/freme-solr .
 
-# build broker
+# build freme package
 cd ../freme-package
 mvn package
 rm -r ../freme-broker/freme-package
 cp -r target/freme-package ../freme-broker/freme-package
-cd ../freme-broker
+
+# add english model
+cd ../freme-broker/freme-package/freme-ner-models
+wget http://api.freme-project.eu/datasets/ner-trained-models/wikiner/wikiner-en-ner-model.ser.gz
+
+# build freme-broker image
+cd ../../
 sudo docker build -t fremeproject/freme-broker .
 ```
 

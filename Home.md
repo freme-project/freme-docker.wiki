@@ -10,10 +10,20 @@ Build images for broker, mysql, and solr. Virtuoso currently uses a default imag
 ```
 https://github.com/freme-project/freme-docker
 cd freme-docker/freme-mysql
-sudo docker build -t fremeprojecteu/freme-mysql .
+sudo docker build -t fremeproject/freme-mysql .
 cd ../freme-solr
-sudo docker build -t fremeprojecteu/freme-solr .
+sudo docker build -t fremeproject/freme-solr .
 ```
+
+# push images to dockerhub
+
+Assuming that you have build the images locally and have logged in to dockerhub using `docker login`. Further assuming that you have write access to the organization `fremeproject`.
+
+```
+sudo docker push fremeproject/freme-broker
+```
+
+You can exchange `fremeproject/freme-broker` with other images. Your images will be uploaded to https://hub.docker.com/u/fremeproject/
 
 # run docker-compose
 

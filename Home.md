@@ -3,6 +3,23 @@
 * Install docker
 * Install docker-compose
 
+# Getting started
+
+* Install the pre-requisites.
+* In order to run FREME in the docker container you need to execute these commands 
+```
+git clone https://github.com/freme-project/freme-docker
+cd freme-docker/compose
+sudo docker-compose up
+```
+The system will download all images from dockerhub and start FREME. Then you can try to perform an API request, e.g. on another shell on the same server, the current shell is busy running FREME:
+
+```
+curl -X POST "http://localhost:4000/e-translation/tilde?input=hello+world&informat=text&source-lang=en&target-lang=de"
+```
+
+This API call should return NIF containing a translation.
+
 # description of files and folders
 
 | Folder  | Description |
@@ -20,7 +37,7 @@ Build images for broker, mysql, and solr. Virtuoso currently uses a default imag
 
 ```
 # build mysql and solr
-https://github.com/freme-project/freme-docker
+git clone https://github.com/freme-project/freme-docker
 cd freme-docker/freme-mysql
 sudo docker build -t fremeproject/freme-mysql .
 cd ../freme-solr

@@ -48,13 +48,11 @@ cd ../freme-package
 mvn package
 rm -r ../freme-broker/freme-package
 cp -r target/freme-package ../freme-broker/freme-package
+
+# add english model
 cd ../freme-broker/freme-package
 mkdir freme-ner-models
 cd freme-ner-models/
-wget http://api.freme-project.eu/datasets/ner-trained-models/wikiner/wikiner-en-ner-model.ser.gz
-
-# add english model
-cd ../freme-broker/freme-package/freme-ner-models
 wget http://api.freme-project.eu/datasets/ner-trained-models/wikiner/wikiner-en-ner-model.ser.gz
 
 # build freme-broker image

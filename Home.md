@@ -1,7 +1,7 @@
 # Pre-requisites
 
 * Install docker
-* Install docker-compose
+* Install [docker-compose](https://github.com/docker/compose/releases)
 
 # Getting started
 
